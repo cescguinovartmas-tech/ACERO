@@ -6,6 +6,7 @@ import { PaginaDeporte } from '../modules/deporte/PaginaDeporte'
 import { PaginaPerfil } from '../modules/perfil/PaginaPerfil'
 import { Cuestionario } from '../modules/perfil/Cuestionario'
 import { usePerfil } from '../modules/perfil/datos'
+import { PantallaEntreno } from '../modules/gimnasio/Entreno'
 
 export default function App() {
   const perfil = usePerfil()
@@ -13,6 +14,17 @@ export default function App() {
   if (perfil === null) return <Cuestionario />
   return (
     <HashRouter>
+      <Routes>
+        <Route path="/entreno" element={<PantallaEntreno />} />
+        <Route path="*" element={<ConNavegacion />} />
+      </Routes>
+    </HashRouter>
+  )
+}
+
+function ConNavegacion() {
+  return (
+    <>
       <main className="min-h-full pb-24">
         <Routes>
           <Route path="/" element={<PaginaInicio />} />
@@ -23,6 +35,6 @@ export default function App() {
         </Routes>
       </main>
       <NavInferior />
-    </HashRouter>
+    </>
   )
 }

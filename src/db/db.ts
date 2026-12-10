@@ -24,6 +24,7 @@ export class AceroDB extends Dexie {
       menus: '&fecha',
       favoritos: '&recetaId',
     })
+    this.version(2).stores({ entrenos: '++id, fecha, inicio' })
   }
 }
 
