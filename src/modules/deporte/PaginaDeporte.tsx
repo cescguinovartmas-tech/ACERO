@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { Pagina, Pestanas, Vacio } from '../../ui'
+import { Pagina, Pestanas } from '../../ui'
+import { PaginaMarciales } from '../artes-marciales/PaginaMarciales'
 import { PaginaGimnasio } from '../gimnasio/PaginaGimnasio'
 
 type Sub = 'marciales' | 'gimnasio'
@@ -17,7 +18,7 @@ export function PaginaDeporte() {
           { valor: 'gimnasio', etiqueta: 'Gimnasio' },
         ]}
       />
-      {sub === 'marciales' ? <Vacio>Horario, asistencia y temporizador de rounds (fase 4).</Vacio> : <PaginaGimnasio />}
+      {sub === 'marciales' ? <PaginaMarciales /> : <PaginaGimnasio />}
     </Pagina>
   )
 }
