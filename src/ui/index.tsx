@@ -146,7 +146,7 @@ export function Pestanas<T extends string>({ opciones, valor, onCambio }: { opci
         <button
           key={o.valor}
           onClick={() => onCambio(o.valor)}
-          className={`min-h-11 flex-1 rounded-lg font-display text-lg font-semibold uppercase tracking-wide ${
+          className={`min-h-11 flex-1 rounded-lg font-display font-semibold uppercase ${opciones.length > 3 ? 'text-base' : 'text-lg tracking-wide'} ${
             valor === o.valor ? 'bg-placa-2 text-acento shadow' : 'text-suave'
           }`}
         >
