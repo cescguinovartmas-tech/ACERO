@@ -11,6 +11,8 @@ export interface PlanDia {
   gymOmitido?: boolean
   /** Día de rutina que haces hoy aunque no tocara (movido desde otro día) */
   gymExtra?: string
+  /** Si el gimnasio se movió, a qué día */
+  movidoA?: string
   revisado?: boolean
 }
 export const clavePlan = (f: Fecha) => `plan:${f}`

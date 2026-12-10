@@ -6,7 +6,9 @@ import type { HorarioMarcial } from '../../db/types'
 import { Boton, Tarjeta, Vacio } from '../../ui'
 import { DIAS, diaSemana, hoy, sumarDias } from '../../lib/fechas'
 import { ejercicio } from './ejercicios'
-import { diaDeRutina, empezarEntreno, proximoDia, useEntrenoEnCurso } from './datos'
+import { empezarEntreno, proximoDia, useEntrenoEnCurso } from './datos'
+import { deshacerMover, diaConPlan, usePlan } from '../inicio/plan'
+import { fechaLarga } from '../../lib/fechas'
 import type { DiaRutina, Rutina } from './tipos'
 import { NOMBRE_DISCIPLINA } from '../artes-marciales/horario'
 
@@ -24,7 +26,8 @@ export function useAvisoFatiga(dia: DiaRutina | undefined, horario: HorarioMarci
 export function VistaHoy({ rutina, horario }: { rutina: Rutina | undefined; horario: HorarioMarcial }) {
   const enCurso = useEntrenoEnCurso()
   const navegar = useNavigate()
-  const hoyDia = diaDeRutina(rutina)
+  const plan = usePlan(hoy())
+  const hoyDia = diaConPlan(rutina, hoy(), plan)
   const prox = proximoDia(rutina, sumarDias(hoy(), 1))
   const [elegido, setElegido] = useState<DiaRutina | undefined>(undefined)
   const dia = elegido ?? hoyDia
@@ -67,6 +70,11 @@ export function VistaHoy({ rutina, horario }: { rutina: Rutina | undefined; hora
             ))}
           </ol>
           <Boton grande className="w-full" onClick={() => empezar(dia)}>Empezar entreno</Boton>
+        </Tarjeta>
+      ) : plan.gymOmitido ? (
+        <Tarjeta titulo="Hoy te saltas el gimnasio">
+          <p className="mb-3 text-suave">{plan.movidoA ? `Lo has movido al ${fechaLarga(plan.movidoA).toLowerCase()}.` : 'Lo has quitado del plan de hoy.'}</p>
+          <Boton variante="secundario" className="w-full" onClick={() => deshacerMover(hoy())}>Al final sí voy hoy</Boton>
         </Tarjeta>
       ) : (
         <Tarjeta titulo="Hoy no toca gimnasio">
