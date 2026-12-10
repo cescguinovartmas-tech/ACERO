@@ -7,7 +7,7 @@
 @import "@fontsource/barlow-condensed/800.css";
 @import "@fontsource/barlow-condensed/800-italic.css";
 
-/* IRON — grafito profundo, metal cepillado y un acento de fuego (rojo-naranja forja) */
+/* AIRON — grafito profundo, metal cepillado y un acento de fuego (rojo-naranja forja) */
 @theme {
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;

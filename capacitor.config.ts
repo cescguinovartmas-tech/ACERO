@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'com.sisku.iron',
-  appName: 'IRON',
+  appName: 'AIRON',
   webDir: 'dist',
   backgroundColor: '#09090b',
   ios: {

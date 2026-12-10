@@ -1,10 +1,10 @@
-# IRON en iPhone (app nativa con Xcode)
+# AIRON en iPhone (app nativa con Xcode)
 
 Requisitos en el Mac: Xcode (App Store), Node.js 24 o superior y git.
 
 ```bash
-git clone https://github.com/cescguinovartmas-tech/ACERO.git IRON
-cd IRON
+git clone https://github.com/cescguinovartmas-tech/ACERO.git AIRON
+cd AIRON
 npm install
 npm run ios        # compila la web, la copia al proyecto iOS y abre Xcode
 ```

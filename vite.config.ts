@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'IRON',
-        short_name: 'IRON',
+        name: 'AIRON',
+        short_name: 'AIRON',
         description: 'Alimentación, artes marciales y gimnasio',
         lang: 'es',
         start_url: './',

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Bar, BarChart, ResponsiveContainer, XAxis, ReferenceLine, Cell } from 'recharts'
 import { aFecha, DIAS_CORTO, diaSemana, fechaLarga, hoy } from '../../lib/fechas'
 import { Anillo, Boton, Pagina, Tarjeta } from '../../ui'
-import { LogoI } from '../../ui/Logo'
+import { LogoA } from '../../ui/Logo'
 import { useHorario, usePerfil, usePesoActual, usePesos } from '../perfil/datos'
 import { useRutina } from '../gimnasio/datos'
 import { useObjetivoDia } from '../nutricion/entrenoDia'
@@ -34,7 +34,7 @@ export function PaginaInicio() {
   const pendientes = calcularAsistencia(sesiones, horario, desde).pendientes
 
   return (
-    <Pagina titulo="Iron" subtitulo={`${fechaLarga(h)} · ${textoTipoDia(objetivo)}`} derecha={<LogoI size={44} />}>
+    <Pagina titulo="Airon" subtitulo={`${fechaLarga(h)} · ${textoTipoDia(objetivo)}`} derecha={<LogoA size={44} />}>
       <PlanDelDia
         horario={horario}
         rutina={rutina}

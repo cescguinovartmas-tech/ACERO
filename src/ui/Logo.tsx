@@ -1,4 +1,4 @@
-export function LogoI({ size = 64, className = '' }: { size?: number; className?: string }) {
+export function LogoA({ size = 64, className = '' }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" className={className} aria-hidden>
       <defs>
@@ -9,13 +9,13 @@ export function LogoI({ size = 64, className = '' }: { size?: number; className?
       <rect width="512" height="512" rx="112" fill="url(#lt)" />
       <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#fff" strokeOpacity=".07" strokeWidth="4" />
       <circle cx="256" cy="270" r="210" fill="url(#lg)" />
-      <path d="M206 112h170l-14 56h-47l-44 176h47l-14 56H134l14-56h47l44-176h-47z" fill="url(#lf)" />
-      <path d="M206 112h170l-4 16H202z" fill="#fff" fillOpacity=".35" />
+      <path d="M146 400 266 112h86l24 288h-74l-4-58h-80l-26 58z M240 290h50l-7-112z" fill="url(#lf)" fillRule="evenodd" />
+      <path d="M266 112h86l1.4 16h-93.8z" fill="#fff" fillOpacity=".35" />
     </svg>
   )
 }
 
-/** Marca IRON en texto */
+/** Marca AIRON en texto */
 export function Marca({ className = '' }: { className?: string }) {
-  return <span className={`font-display font-extrabold italic uppercase tracking-tight ${className}`}>Iron</span>
+  return <span className={`font-display font-extrabold italic uppercase tracking-tight ${className}`}>Airon</span>
 }
