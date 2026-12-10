@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Perfil } from '../../db/types'
 import { Boton } from '../../ui'
+import { LogoI } from '../../ui/Logo'
 import { hoy } from '../../lib/fechas'
 import { guardarPerfil, registrarPeso } from './datos'
 import { SeccionComida, SeccionDatos, SeccionGimnasio, SeccionObjetivo, validar, type Borrador } from './secciones'
@@ -25,8 +26,8 @@ export function Cuestionario() {
     return (
       <div className="flex min-h-full flex-col justify-between px-6" style={{ paddingTop: 'max(env(safe-area-inset-top), 48px)', paddingBottom: 'max(env(safe-area-inset-bottom), 32px)' }}>
         <div className="mt-[12vh]">
-          <img src="./icon-192.png" alt="" className="mb-6 h-20 w-20 rounded-2xl" />
-          <h1 className="font-display text-7xl font-bold uppercase leading-none tracking-wide">Acero</h1>
+          <LogoI size={84} className="mb-6 drop-shadow-[0_16px_32px_rgba(255,74,28,.35)]" />
+          <h1 className="font-display text-8xl font-extrabold uppercase italic leading-none tracking-tight">Iron</h1>
           <p className="mt-4 max-w-xs text-lg text-suave">Alimentación, artes marciales y gimnasio, organizados según el físico que buscas.</p>
         </div>
         <div>
@@ -60,7 +61,7 @@ export function Cuestionario() {
         ))}
       </div>
       <p className="text-sm text-suave">Paso {paso + 1} de {PASOS.length}</p>
-      <h1 className="font-display text-4xl font-bold uppercase tracking-wide">{titulo}</h1>
+      <h1 className="font-display text-[44px] font-extrabold uppercase italic leading-none tracking-tight">{titulo}</h1>
       <p className="mb-5 text-suave">{texto}</p>
       <div className="flex-1 pb-32">
         <C p={p} set={set} />

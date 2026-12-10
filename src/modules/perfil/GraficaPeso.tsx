@@ -13,19 +13,19 @@ export function GraficaPeso({ datos, objetivo }: { datos: RegistroPeso[]; objeti
         <AreaChart data={datos} margin={{ top: 8, right: 4, left: -24, bottom: 0 }}>
           <defs>
             <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ff5a1f" stopOpacity={0.35} />
-              <stop offset="1" stopColor="#ff5a1f" stopOpacity={0} />
+              <stop offset="0" stopColor="#ff4a1c" stopOpacity={0.35} />
+              <stop offset="1" stopColor="#ff4a1c" stopOpacity={0} />
             </linearGradient>
           </defs>
           <XAxis dataKey="fecha" tickFormatter={fechaCorta} stroke="#8d949d" fontSize={12} tickLine={false} axisLine={false} minTickGap={24} />
           <YAxis domain={[min, max]} stroke="#8d949d" fontSize={12} tickLine={false} axisLine={false} />
-          {objetivo && <ReferenceLine y={objetivo} stroke="#3ccf7a" strokeDasharray="4 4" />}
+          {objetivo && <ReferenceLine y={objetivo} stroke="#34d17a" strokeDasharray="4 4" />}
           <Tooltip
-            contentStyle={{ background: '#1f2226', border: '1px solid #2b2f35', borderRadius: 12 }}
+            contentStyle={{ background: 'rgba(24,25,29,.95)', border: '1px solid rgba(255,255,255,.08)', borderRadius: 14, boxShadow: '0 10px 30px rgba(0,0,0,.5)' }}
             labelFormatter={(f) => fechaCorta(String(f))}
             formatter={(v) => [`${v} kg`, 'Peso']}
           />
-          <Area type="monotone" dataKey="kg" stroke="#ff5a1f" strokeWidth={2.5} fill="url(#gp)" dot={{ r: 3, fill: '#ff5a1f' }} />
+          <Area type="monotone" dataKey="kg" stroke="#ff4a1c" strokeWidth={2.5} fill="url(#gp)" dot={{ r: 3, fill: '#ff4a1c' }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

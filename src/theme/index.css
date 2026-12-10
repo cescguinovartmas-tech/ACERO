@@ -4,39 +4,74 @@
 @import "@fontsource/barlow/600.css";
 @import "@fontsource/barlow-condensed/600.css";
 @import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/barlow-condensed/800-italic.css";
 
-/* Paleta ACERO: grises metálicos + acento naranja forja */
+/* IRON — grafito profundo, metal cepillado y un acento de fuego (rojo-naranja forja) */
 @theme {
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
-  --color-fondo: #0d0e10;
-  --color-placa: #16181b;
-  --color-placa-2: #1f2226;
-  --color-borde: #2b2f35;
-  --color-texto: #e9ebee;
-  --color-suave: #8d949d;
-  --color-acento: #ff5a1f;
-  --color-acento-2: #ff8a4c;
-  --color-ok: #3ccf7a;
-  --color-aviso: #ffc43d;
+  --color-fondo: #09090b;
+  --color-placa: #131417;
+  --color-placa-2: #1c1d21;
+  --color-borde: #26282d;
+  --color-texto: #f2f3f5;
+  --color-suave: #8e939b;
+  --color-acento: #ff4a1c;
+  --color-acento-2: #ff8a3d;
+  --color-ok: #34d17a;
+  --color-aviso: #ffc23d;
   --color-peligro: #ff4d5e;
+  --animate-entrada: entrada .32s cubic-bezier(.2,.8,.2,1) backwards;
+  --animate-hoja: hoja .34s cubic-bezier(.2,.9,.25,1) both;
+  --animate-velo: velo .25s ease both;
 }
 
+@keyframes entrada { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes hoja { from { transform: translateY(100%) } to { transform: none } }
+@keyframes velo { from { opacity: 0 } to { opacity: 1 } }
+@keyframes golpe { 0% { transform: scale(.6) rotate(-8deg); opacity: 0 } 55% { transform: scale(1.08) rotate(0); opacity: 1 } 75% { transform: scale(.97) } 100% { transform: scale(1) } }
+@keyframes brillo { 0%,100% { opacity: .35 } 50% { opacity: .8 } }
+
 html, body, #root { height: 100%; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--color-fondo);
+  background-image: radial-gradient(120% 60% at 50% -10%, rgba(255, 74, 28, .13), transparent 60%);
+  background-attachment: fixed;
   color: var(--color-texto);
   font-family: var(--font-sans);
   font-size: 16px;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
+input, textarea { user-select: text; -webkit-user-select: text; }
 input, select, textarea, button { font: inherit; color: inherit; }
 input, select, textarea { font-size: 16px; }
+button { touch-action: manipulation; }
+::-webkit-scrollbar { display: none; }
 .num { font-variant-numeric: tabular-nums; }
 .metal {
-  background: linear-gradient(180deg, #23262b 0%, #16181b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  background: linear-gradient(180deg, #212328 0%, #15161a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4);
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.tarjeta {
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--color-placa);
+  border: 1px solid rgba(255,255,255,.065);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 32px -18px rgba(0,0,0,.8);
+}
+.fuego {
+  background: linear-gradient(135deg, #ff8a3d 0%, #ff4a1c 55%, #e0240f 100%);
+  box-shadow: 0 8px 24px -10px rgba(255, 74, 28, .7), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.texto-fuego {
+  background: linear-gradient(135deg, #ffb070, #ff4a1c 60%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pulsable { transition: transform .12s ease, filter .12s ease; }
+.pulsable:active { transform: scale(.97); filter: brightness(1.1); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

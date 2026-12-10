@@ -129,8 +129,8 @@ function PorEjercicio({ entrenos }: { entrenos: Entreno[] }) {
             <LineChart data={datos} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
               <XAxis dataKey="fecha" tickFormatter={fechaCorta} stroke="#8d949d" fontSize={12} tickLine={false} axisLine={false} minTickGap={24} />
               <YAxis stroke="#8d949d" fontSize={12} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
-              <Tooltip contentStyle={{ background: '#1f2226', border: '1px solid #2b2f35', borderRadius: 12 }} labelFormatter={(f) => fechaCorta(String(f))} formatter={(v) => [`${formatoKg(Number(v))} kg`, NOMBRE_METRICA[metrica]]} />
-              <Line type="monotone" dataKey={metrica} stroke="#ff5a1f" strokeWidth={2.5} dot={{ r: 3, fill: '#ff5a1f' }} />
+              <Tooltip contentStyle={{ background: 'rgba(24,25,29,.95)', border: '1px solid rgba(255,255,255,.08)', borderRadius: 14, boxShadow: '0 10px 30px rgba(0,0,0,.5)' }} labelFormatter={(f) => fechaCorta(String(f))} formatter={(v) => [`${formatoKg(Number(v))} kg`, NOMBRE_METRICA[metrica]]} />
+              <Line type="monotone" dataKey={metrica} stroke="#ff4a1c" strokeWidth={2.5} dot={{ r: 3, fill: '#ff4a1c' }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

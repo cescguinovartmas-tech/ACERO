@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from 'react'
 import type { Perfil } from '../../db/types'
-import { Boton, Modal, Pagina, Tarjeta, claseInput } from '../../ui'
+import { Boton, Interruptor, Modal, Pagina, Tarjeta, claseInput } from '../../ui'
+import { cambiarPreferencias, sonidoGolpe, usePreferencias } from '../../lib/feedback'
 import { CopiaSeguridad } from './CopiaSeguridad'
 import { guardarPerfil, registrarPeso, usePerfil, usePesoActual, usePesos } from './datos'
 import { SeccionComida, SeccionDatos, SeccionGimnasio, SeccionObjetivo, validar, type Borrador } from './secciones'
@@ -123,6 +124,18 @@ function Peso({ perfil }: { perfil: Perfil }) {
   )
 }
 
+function Ajustes() {
+  const p = usePreferencias()
+  return (
+    <Tarjeta titulo="Sonido y vibración">
+      <Interruptor etiqueta="Sonido de golpe de boxeo 🥊" detalle="Al confirmar acciones, marcar series y en los rounds" activo={p.golpe} onCambio={(golpe) => { cambiarPreferencias({ golpe }); if (golpe) sonidoGolpe() }} />
+      <Interruptor etiqueta="Vibración" detalle="En la app nativa de iPhone y en Android" activo={p.vibracion} onCambio={(vibracion) => cambiarPreferencias({ vibracion })} />
+      <Boton variante="secundario" className="mt-3 w-full" onClick={() => sonidoGolpe()}>Probar golpe</Boton>
+      <p className="mt-2 text-xs text-suave">En iPhone, si no oyes nada, revisa que el interruptor de silencio no esté activado.</p>
+    </Tarjeta>
+  )
+}
+
 export function PaginaPerfil() {
   const perfil = usePerfil()
   const peso = usePesoActual(perfil)
@@ -155,6 +168,7 @@ export function PaginaPerfil() {
         <Fila etiqueta="Alergias" valor={perfil.alergias.join(', ') || '—'} />
         <Fila etiqueta="Tiempo de cocina" valor={`${perfil.tiempoCocinaMin} min máx.`} />
       </Tarjeta>
+      <Ajustes />
       <CopiaSeguridad />
       {editar && <Editor perfil={perfil} clave={editar} onCerrar={() => setEditar(null)} />}
     </Pagina>

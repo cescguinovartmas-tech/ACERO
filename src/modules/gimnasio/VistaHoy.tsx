@@ -56,7 +56,7 @@ export function VistaHoy({ rutina, horario }: { rutina: Rutina | undefined; hora
             <div className="mb-3 rounded-xl border border-aviso/40 bg-aviso/10 p-3 text-sm">
               <p>{aviso}</p>
               <label className="mt-2 flex min-h-11 items-center gap-3">
-                <input type="checkbox" className="h-5 w-5 accent-[#ff5a1f]" checked={suave} onChange={(e) => setSuave(e.target.checked)} />
+                <input type="checkbox" className="h-5 w-5 accent-[#ff4a1c]" checked={suave} onChange={(e) => setSuave(e.target.checked)} />
                 Versión suave (−1 serie y RIR +1 en pierna pesada)
               </label>
             </div>

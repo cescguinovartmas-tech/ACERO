@@ -22,9 +22,9 @@ export function TarjetaComida({ c, favorito, onAprobar, onCambiar, onFavorito, o
   const [abierta, setAbierta] = useState(false)
   const r = RECETA.get(c.recetaId)
   if (!r) return null
-  const borde = c.comida === true ? 'border-ok/50' : c.comida === false ? 'border-peligro/40 opacity-70' : c.estado === 'aprobada' ? 'border-acento/40' : 'border-borde'
+  const borde = c.comida === true ? '!border-ok/45' : c.comida === false ? '!border-peligro/35 opacity-70' : c.estado === 'aprobada' ? '!border-acento/35' : ''
   return (
-    <section className={`rounded-2xl border bg-placa p-4 ${borde}`}>
+    <section className={`tarjeta rounded-3xl p-4 ${borde}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-sm font-medium uppercase tracking-wide text-suave">
@@ -50,7 +50,7 @@ export function TarjetaComida({ c, favorito, onAprobar, onCambiar, onFavorito, o
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         {c.estado === 'propuesta' ? (
-          <Boton variante="ok" onClick={onAprobar}>✅ Me parece bien</Boton>
+          <Boton variante="ok" className="whitespace-nowrap px-2 text-[15px]" onClick={onAprobar}>✅ Me parece bien</Boton>
         ) : (
           <div className="grid grid-cols-2 gap-1">
             <button onClick={() => onComida(c.comida === true ? null : true)} className={`min-h-11 rounded-xl border text-sm ${c.comida === true ? 'border-ok bg-ok text-black font-semibold' : 'border-borde text-suave'}`}>Comida</button>

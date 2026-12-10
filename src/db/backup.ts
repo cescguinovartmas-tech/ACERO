@@ -15,7 +15,7 @@ export async function descargarCopia() {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `acero-copia-${new Date().toISOString().slice(0, 10)}.json`
+  a.download = `iron-copia-${new Date().toISOString().slice(0, 10)}.json`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -26,7 +26,7 @@ export async function descargarCopia() {
 export async function importarDatos(texto: string) {
   const datos = JSON.parse(texto)
   if (datos?.formato !== FORMATO || typeof datos.tablas !== 'object') {
-    throw new Error('El archivo no es una copia de ACERO')
+    throw new Error('El archivo no es una copia de IRON')
   }
   await db.transaction('rw', db.tables, async () => {
     for (const t of db.tables) {

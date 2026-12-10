@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Disciplina, HorarioMarcial, SesionMarcial } from '../../db/types'
-import { Boton, Opciones, Tarjeta } from '../../ui'
+import { Boton, Interruptor, Opciones, Tarjeta } from '../../ui'
 import { diaSemana, fechaLarga, hoy, type Fecha } from '../../lib/fechas'
 import { borrarSesion, guardarSesion, useSesion } from './datos'
 import { NOMBRE_DISCIPLINA } from './horario'
@@ -85,10 +85,7 @@ function Formulario({ fecha, disciplina, inicial, onHecho, onBorrar, compacto }:
           ))}
         </div>
       </div>
-      <label className="flex min-h-12 items-center justify-between rounded-xl bg-placa-2 px-3">
-        <span>¿Hubo sparring?</span>
-        <input type="checkbox" className="h-6 w-6 accent-[#ff5a1f]" checked={!!s.sparring} onChange={(e) => setS({ ...s, sparring: e.target.checked })} />
-      </label>
+      <div className="rounded-2xl bg-placa-2 px-3"><Interruptor etiqueta="¿Hubo sparring?" activo={!!s.sparring} onCambio={(sparring) => setS({ ...s, sparring })} /></div>
       <textarea className="rounded-xl border border-borde bg-placa-2 p-3 outline-none focus:border-acento" rows={2} placeholder="Notas: qué trabajaste, sensaciones, molestias…"
         value={s.notas ?? ''} onChange={(e) => setS({ ...s, notas: e.target.value })} />
       <Boton grande onClick={async () => { await guardarSesion({ ...s, fecha, asistio: true }); onHecho() }}>Guardar</Boton>

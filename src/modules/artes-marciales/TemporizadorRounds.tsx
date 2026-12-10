@@ -3,10 +3,18 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { guardarAjuste, leerAjuste } from '../../db/db'
 import { Boton, Modal } from '../../ui'
 import { desbloquearAudio, pitido } from '../../lib/sonido'
+import { preferencias, sonidoGolpe } from '../../lib/feedback'
 
 interface Config { trabajo: number; descanso: number; rounds: number }
 const DEFECTO: Config = { trabajo: 180, descanso: 60, rounds: 6 }
 type Fase = 'listo' | 'preparar' | 'trabajo' | 'descanso' | 'fin'
+
+/** Un-dos al empezar cada round */
+function combo() {
+  if (!preferencias().golpe) return
+  setTimeout(() => sonidoGolpe(), 250)
+  setTimeout(() => sonidoGolpe(0.8), 430)
+}
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
@@ -68,11 +76,11 @@ function Pantalla({ config, onCerrar }: { config: Config; onCerrar: () => void }
       pitido(3, 660, 0.1)
     }
     if (restante > 0) return
-    if (fase === 'preparar') { pitido(1, 1046, 0.6); iniciar('trabajo', cfg.trabajo) }
+    if (fase === 'preparar') { pitido(1, 1046, 0.6); combo(); iniciar('trabajo', cfg.trabajo) }
     else if (fase === 'trabajo') {
       if (round >= cfg.rounds) { pitido(3, 1046, 0.5); setFase('fin') }
       else { pitido(2, 880, 0.4); iniciar('descanso', cfg.descanso) }
-    } else if (fase === 'descanso') { setRound(round + 1); pitido(1, 1046, 0.6); iniciar('trabajo', cfg.trabajo) }
+    } else if (fase === 'descanso') { setRound(round + 1); pitido(1, 1046, 0.6); combo(); iniciar('trabajo', cfg.trabajo) }
   }, [restante, corriendo, fase, round, cfg])
 
   const color = fase === 'trabajo' ? 'bg-acento text-black' : fase === 'descanso' ? 'bg-[#1d3b2a] text-ok' : 'bg-fondo text-texto'

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Boton, Modal } from '../../ui'
 import { formatoDuracion, formatoKg } from '../../lib/formulas'
 import { desbloquearAudio, pitido } from '../../lib/sonido'
+import { impacto } from '../../lib/feedback'
 import { ejercicio, NOMBRE_GRUPO } from './ejercicios'
 import { guardarEnCurso, sugerir, terminarEntreno, ultimoRegistro, useEntrenoEnCurso, volumen, type Sugerencia } from './datos'
 import { SelectorEjercicio } from './SelectorEjercicio'
@@ -186,7 +187,7 @@ function TarjetaEjercicio({ x, previo, onCambio, onSerieHecha, onSubir }: { x: E
   }
 
   return (
-    <section className={`rounded-2xl border bg-placa p-3 ${todas ? 'border-ok/50' : 'border-borde'}`}>
+    <section className={`tarjeta rounded-3xl p-3 ${todas ? '!border-ok/50' : ''}`}>
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <h2 className="text-lg font-semibold leading-tight">{info.nombre}</h2>
@@ -225,9 +226,9 @@ function TarjetaEjercicio({ x, previo, onCambio, onSerieHecha, onSubir }: { x: E
                 onClick={() => {
                   const hecha = !s.hecha
                   serie(i, { hecha, reps: s.reps ?? o?.repsMin ?? null })
-                  if (hecha) onSerieHecha()
+                  if (hecha) { impacto(); onSerieHecha() }
                 }}
-                className={`h-12 w-12 rounded-lg border text-xl ${s.hecha ? 'border-ok bg-ok text-black' : 'border-borde bg-placa-2 text-suave'}`}
+                className={`h-12 w-12 rounded-lg border text-xl ${s.hecha ? 'border-ok bg-ok text-black scale-105' : 'border-borde bg-placa-2 text-suave'} transition-transform`}
               >
                 ✓
               </button>
@@ -264,13 +265,13 @@ function Resumen({ e, onCerrar }: { e: Entreno; onCerrar: () => void }) {
           ['Volumen', `${formatoKg(e.volumen ?? 0)} kg`],
           ['Series', String(series)],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-2xl border border-borde bg-placa p-3">
+          <div key={k} className="tarjeta rounded-3xl p-3">
             <p className="text-xs text-suave">{k}</p>
             <p className="num font-display text-2xl font-bold">{v}</p>
           </div>
         ))}
       </div>
-      <div className="mt-4 rounded-2xl border border-borde bg-placa p-4">
+      <div className="mt-4 tarjeta rounded-3xl p-4">
         <h2 className="mb-2 font-display text-xl font-semibold">Récords personales</h2>
         {e.records?.length ? (
           <ul className="flex flex-col gap-2">
@@ -282,7 +283,7 @@ function Resumen({ e, onCerrar }: { e: Entreno; onCerrar: () => void }) {
           <p className="text-suave">Hoy no hay récords nuevos. La constancia es la que los trae.</p>
         )}
       </div>
-      <div className="mt-4 rounded-2xl border border-borde bg-placa p-4">
+      <div className="mt-4 tarjeta rounded-3xl p-4">
         {e.ejercicios.map((x) => (
           <div key={x.ejercicioId} className="flex justify-between border-b border-borde py-2 last:border-0">
             <span>{ejercicio(x.ejercicioId).nombre}</span>

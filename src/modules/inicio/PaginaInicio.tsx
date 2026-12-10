@@ -2,7 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import { Bar, BarChart, ResponsiveContainer, XAxis, ReferenceLine, Cell } from 'recharts'
 import { aFecha, DIAS_CORTO, diaSemana, fechaLarga, hoy } from '../../lib/fechas'
-import { Barra, Boton, Pagina, Tarjeta } from '../../ui'
+import { Anillo, Boton, Pagina, Tarjeta } from '../../ui'
+import { LogoI } from '../../ui/Logo'
 import { useHorario, usePerfil, usePesoActual, usePesos } from '../perfil/datos'
 import { useRutina } from '../gimnasio/datos'
 import { useObjetivoDia } from '../nutricion/entrenoDia'
@@ -33,7 +34,7 @@ export function PaginaInicio() {
   const pendientes = calcularAsistencia(sesiones, horario, desde).pendientes
 
   return (
-    <Pagina titulo="Acero" subtitulo={`${fechaLarga(h)} · ${textoTipoDia(objetivo)}`}>
+    <Pagina titulo="Iron" subtitulo={`${fechaLarga(h)} · ${textoTipoDia(objetivo)}`} derecha={<LogoI size={44} />}>
       <PlanDelDia
         horario={horario}
         rutina={rutina}
@@ -52,11 +53,20 @@ export function PaginaInicio() {
       )}
 
       <Tarjeta titulo="Hoy llevas">
-        <div className="flex flex-col gap-3">
-          <Barra etiqueta="Calorías" valor={comido.kcal} objetivo={objetivo.kcal} unidad="kcal" />
-          <Barra etiqueta="Proteína" valor={comido.proteina} objetivo={objetivo.proteina} unidad="g" />
+        <div className="flex items-center justify-around gap-3">
+          <Anillo valor={comido.kcal} objetivo={objetivo.kcal} tam={150} grosor={13}>
+            <span className="num font-display text-4xl font-extrabold leading-none">{comido.kcal}</span>
+            <span className="num text-xs text-suave">de {objetivo.kcal} kcal</span>
+          </Anillo>
+          <div className="flex flex-col items-center gap-2">
+            <Anillo valor={comido.proteina} objetivo={objetivo.proteina} tam={104} grosor={10} color="#34d17a">
+              <span className="num font-display text-2xl font-extrabold leading-none">{comido.proteina}</span>
+              <span className="num text-[11px] text-suave">/ {objetivo.proteina} g</span>
+            </Anillo>
+            <span className="text-xs uppercase tracking-widest text-suave">Proteína</span>
+          </div>
         </div>
-        <p className="mt-2 text-xs text-suave">Marca tus comidas como "Comida" en el menú para que cuenten.</p>
+        <p className="mt-3 text-center text-xs text-suave">Marca tus comidas como "Comida" en el menú para que cuenten.</p>
       </Tarjeta>
 
       <div className="grid grid-cols-2 gap-2">
@@ -86,7 +96,7 @@ export function PaginaInicio() {
                   <ReferenceLine y={objetivo.kcal} stroke="#8d949d" strokeDasharray="4 4" />
                   <Bar dataKey="kcal" radius={[6, 6, 0, 0]}>
                     {resumen.ultimos7.map((d) => (
-                      <Cell key={d.fecha} fill={d.objetivo && d.kcal >= d.objetivo * 0.85 && d.kcal <= d.objetivo * 1.12 ? '#3ccf7a' : '#ff5a1f'} />
+                      <Cell key={d.fecha} fill={d.objetivo && d.kcal >= d.objetivo * 0.85 && d.kcal <= d.objetivo * 1.12 ? '#34d17a' : '#ff4a1c'} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -102,8 +112,8 @@ export function PaginaInicio() {
 
 function Racha({ valor, texto }: { valor: number; texto: string }) {
   return (
-    <div className="metal rounded-2xl border border-borde p-4">
-      <p className="num font-display text-4xl font-bold">{valor} <span className="text-2xl">🔥</span></p>
+    <div className="tarjeta relative overflow-hidden rounded-3xl p-4">
+      <p className="num font-display text-5xl font-extrabold italic leading-none"><span className="texto-fuego">{valor}</span> <span className="text-3xl not-italic">🔥</span></p>
       <p className="text-sm text-suave">{texto} · {valor === 1 ? 'día' : 'días'}</p>
     </div>
   )

@@ -10,6 +10,10 @@ export function desbloquearAudio() {
   }
 }
 
+export function contextoAudio() {
+  return ctx
+}
+
 export function pitido(veces = 1, frecuencia = 880, duracion = 0.18) {
   desbloquearAudio()
   if (!ctx) return

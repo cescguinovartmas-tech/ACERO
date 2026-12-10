@@ -39,8 +39,9 @@ export function PlanDelDia({ horario, rutina, resumenMenu }: { horario: HorarioM
   const revisado = plan.revisado
 
   return (
-    <section className="rounded-2xl border border-acento/40 bg-placa p-4">
-      <h2 className="font-display text-2xl font-bold uppercase">{revisado ? 'Plan de hoy' : 'Buenos días'}</h2>
+    <section className="tarjeta relative overflow-hidden rounded-3xl !border-acento/30 p-4">
+      <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-acento/20 blur-3xl" />
+      <h2 className="relative font-display text-[28px] font-extrabold uppercase italic leading-none tracking-tight">{revisado ? 'Plan de hoy' : 'Buenos días'}</h2>
       {!revisado && <p className="text-suave">¿Vas a fallar a algo hoy? Toca "Hoy no voy" y lo recalculo todo.</p>}
 
       {(disciplina || sesion) && (

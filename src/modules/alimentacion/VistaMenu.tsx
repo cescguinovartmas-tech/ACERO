@@ -68,7 +68,7 @@ export function VistaMenu({ perfil, objetivo, fecha, setFecha }: { perfil: Perfi
         <button className="h-11 w-11 text-2xl text-suave" onClick={() => setFecha(sumarDias(fecha, -1))} aria-label="Día anterior">‹</button>
         <div className="text-center">
           <p className="font-display text-xl font-semibold">{fecha === hoy() ? 'Hoy' : fechaLarga(fecha)}</p>
-          <p className="text-sm text-suave">{textoTipoDia(objetivo)} · <b className="num text-texto">{objetivo.kcal} kcal</b> · P {objetivo.proteina} g</p>
+          <p className="text-sm text-suave">{textoTipoDia(objetivo)} · <b className="num whitespace-nowrap text-texto">{objetivo.kcal} kcal</b> · <span className="whitespace-nowrap">P {objetivo.proteina} g</span></p>
         </div>
         <button className="h-11 w-11 text-2xl text-suave" onClick={() => setFecha(sumarDias(fecha, 1))} aria-label="Día siguiente">›</button>
       </div>

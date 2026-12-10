@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './theme/index.css'
 import App from './app/App'
+import { iniciarNativo } from './app/nativo'
+
+iniciarNativo()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

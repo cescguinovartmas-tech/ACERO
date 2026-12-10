@@ -128,7 +128,7 @@ export function ListaCompra({ perfil, peso }: { perfil: Perfil; peso: number }) 
         ))}
       </div>
       {faltan > 0 && (
-        <div className="rounded-2xl border border-borde bg-placa p-4">
+        <div className="tarjeta rounded-3xl p-4">
           <p className="mb-3 text-suave">Hay {faltan} día{faltan > 1 ? 's' : ''} sin menú en este periodo. Genera los menús para incluirlos en la lista (luego podrás cambiarlos).</p>
           <Boton className="w-full" disabled={planificando} onClick={planificar}>{planificando ? 'Generando…' : 'Planificar menús'}</Boton>
         </div>
