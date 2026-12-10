@@ -4,8 +4,13 @@ import { PaginaInicio } from '../modules/inicio/PaginaInicio'
 import { PaginaAlimentacion } from '../modules/alimentacion/PaginaAlimentacion'
 import { PaginaDeporte } from '../modules/deporte/PaginaDeporte'
 import { PaginaPerfil } from '../modules/perfil/PaginaPerfil'
+import { Cuestionario } from '../modules/perfil/Cuestionario'
+import { usePerfil } from '../modules/perfil/datos'
 
 export default function App() {
+  const perfil = usePerfil()
+  if (perfil === undefined) return null
+  if (perfil === null) return <Cuestionario />
   return (
     <HashRouter>
       <main className="min-h-full pb-24">
