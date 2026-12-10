@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from 'react'
 import type { Perfil } from '../../db/types'
-import { Boton, Campo, Modal, Pagina, Tarjeta, claseInput } from '../../ui'
+import { Boton, Modal, Pagina, Tarjeta, claseInput } from '../../ui'
 import { CopiaSeguridad } from './CopiaSeguridad'
 import { guardarPerfil, registrarPeso, usePerfil, usePesoActual, usePesos } from './datos'
 import { SeccionComida, SeccionDatos, SeccionGimnasio, SeccionObjetivo, validar, type Borrador } from './secciones'
@@ -116,10 +116,8 @@ function Peso({ perfil }: { perfil: Perfil }) {
           }
         }}
       >
-        <Campo etiqueta="">
-          <input className={`${claseInput} num`} inputMode="decimal" placeholder="Peso de hoy (kg)" value={kg} onChange={(e) => setKg(e.target.value)} />
-        </Campo>
-        <Boton className="shrink-0 self-end">Guardar</Boton>
+        <input className={`${claseInput} num`} inputMode="decimal" placeholder="Peso de hoy (kg)" value={kg} onChange={(e) => setKg(e.target.value)} />
+        <Boton className="shrink-0">Guardar</Boton>
       </form>
     </Tarjeta>
   )
@@ -130,7 +128,7 @@ export function PaginaPerfil() {
   const peso = usePesoActual(perfil)
   const [editar, setEditar] = useState<string | null>(null)
   if (!perfil || !peso) return null
-  const editarBtn = (c: string) => <button className="min-h-11 px-2 text-acento" onClick={() => setEditar(c)}>Editar</button>
+  const editarBtn = (c: string) => <button className="min-h-11 px-2 font-medium text-acento" onClick={() => setEditar(c)}>Editar</button>
   return (
     <Pagina titulo="Perfil">
       <Tarjeta titulo="Objetivo" accion={editarBtn('objetivo')}>
